@@ -14,6 +14,16 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "./styles.css";
 import { initSiteMusic } from "./lib/siteMusic";
 import { initTheme } from "./lib/theme";
+import { inject } from "@vercel/analytics";
+
+// Vercel Web Analytics: counts visits, visible only in the owner's Vercel dashboard.
+// Query strings and hashes can carry letter ids or keys, so only the bare path is sent.
+inject({
+  beforeSend: (event) => {
+    const url = new URL(event.url);
+    return { ...event, url: url.origin + url.pathname };
+  },
+});
 
 initTheme();
 initSiteMusic();
